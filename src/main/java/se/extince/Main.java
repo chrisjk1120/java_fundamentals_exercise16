@@ -1,17 +1,43 @@
 package se.extince;
+import java.util.ArrayList;
+import java.util.Scanner;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import java.util.List;
+
+
+
 public class Main {
-    static void main() {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        IO.println(String.format("Hello and welcome!"));
+    List<Integer> numbers=new ArrayList<>();
+    public void main() {
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            IO.println("i = " + i);
+        while(true) {
+            int thisNumber = 0;
+            Scanner scanner = new Scanner(System.in);
+            IO.print("Enter a number (0 to stop):");
+            thisNumber = scanner.nextInt();
+            if (thisNumber == 0) {
+                break;
+            } else{
+                numbers.add(thisNumber);
+                IO.println("Total: " + grandTotal() + "| Count: " + numbers.size());
+            }
         }
+        IO.println("--- Summary ---\n");
+        IO.println("Count:\t\t" + numbers.size());
+        IO.println("Total:\t\t" + grandTotal());
+        IO.println("Average:\t\t" + (float) grandTotal() / (float) numbers.size());
+
+
+        }
+        private int grandTotal(){
+        int tmp=0;
+        for(int number : this.numbers)
+            {
+                tmp+=number;
+            }
+        return tmp;
+        }
+
+
     }
-}
+
